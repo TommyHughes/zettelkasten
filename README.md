@@ -6,6 +6,8 @@ This is where I take notes I'd like to keep. To give this zettelkasten the room 
 
 Large language models (LLMs) handle most of the upkeep of this Zettelkasten. They transcribe my handwritten notes, typeset the math, organize and link zettels, and flag possible errors. They also sometimes rephrase parts of my notes and proofs, so the wording here can differ from what I wrote by hand.
 
+I keep my [editing guidelines](./ZETTEL_GUIDELINES.md) here so that every assistant can follow the same preferences as they evolve.
+
 ## Finding proof errors
 
 [All open errors](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%22) · [Critical](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Critical%22) · [Major](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Major%22) · [Minor](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Minor%22) · [Fixed](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Fixed%20error%22)
