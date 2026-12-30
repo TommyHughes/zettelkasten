@@ -2,6 +2,10 @@
 
 This is where I take notes I'd like to keep. To give this zettelkasten the room that it needs to grow organically, only minimal formatting requirements will be required. The idea is to reduce formatting and linking fatigue. Don't worry if ideas don't get linked up like they should. Just do your best to take good notes, and add meaningful meta data for lookup.
 
+## How I use LLMs
+
+Large language models (LLMs) handle most of the upkeep of this Zettelkasten. They transcribe my handwritten notes, typeset the math, organize and link zettels, and flag possible errors. They also sometimes rephrase parts of my notes and proofs, so the wording here can differ from what I wrote by hand.
+
 ## Finding proof errors
 
 [All open errors](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%22) · [Critical](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Critical%22) · [Major](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Major%22) · [Minor](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Open%20error%20%C2%B7%20Minor%22) · [Fixed](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22Fixed%20error%22)
