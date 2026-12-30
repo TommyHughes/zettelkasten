@@ -2,6 +2,8 @@
 type: exercise
 date: 2026-12-30
 tags: [math, geometry, volume, high-dimensional, concentration]
+llm_assisted: true
+llm_contributors: ["Codex (GPT-6)"]
 book title: Information Theory, Inference, and Learning Algorithms
 book author: David J. C. MacKay
 book exercise: "2.29"

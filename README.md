@@ -44,9 +44,9 @@ Each (typical) zettel requires a short YAML front matter section with the follow
 
 **tags:** *key words associated with the zettel. Keep tenses simple but don't torture the word to do so.*
 
-These are the only required items for the content of any zettel. Everything else if free-form.
+These three fields apply to all notes. When an LLM creates or edits a note, it also sets `llm_assisted: true` and adds its model name to `llm_contributors`. [Find flagged notes](https://github.com/search?type=code&q=repo%3ATommyHughes%2Fzettelkasten%20path%3Azettelkasten%2F%20content%3A%22llm_assisted%3A%20true%22) or see the [attribution guidelines](./ZETTEL_GUIDELINES.md#llm-attribution) for an example. Older notes may predate this convention.
 
-While the three tags included above are required, additional tags can be added when it's deemed appropriate. Front matter YAML is extensible.
+Additional fields are welcome when useful.
 
 ### File Naming Conventions
 

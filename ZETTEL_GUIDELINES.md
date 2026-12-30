@@ -52,6 +52,19 @@ Identify the proof and step, explain the consequence and give a useful check or 
 
 For an open Critical or Major error, mark a false claim or incomplete proof clearly and place `> **[Proof needs review](#errors)**` above it with a blank line after the warning. Adapt the label to the kind of argument. Once the correction is in the text and checked, update the same bullet to Fixed, retain its severity and say what changed. Remove the warning when the argument is sound. Reopen an existing entry if the issue returns.
 
+## LLM attribution
+
+Whenever an LLM creates or edits a zettel, including a change to its tags, links or formatting, record its contribution in the note’s YAML front matter. For example, [Exercise 2.29](./zettelkasten/itila_m_ex_2_29.md) includes these fields.
+
+```yaml
+llm_assisted: true
+llm_contributors: ["Codex (GPT-6)"]
+```
+
+- Use your own model name, including the version when available. An assistant name or moniker is optional. Never copy another assistant’s identity from the example. If the exact version is unavailable, give the most specific model name you can verify and mention the uncertainty in chat. If only the tool name is known, record it with `model unknown` and flag that for review.
+- Append new contributors to the list. Keep previous entries, list each distinct model once, and retain attribution through later human edits. Leave authorship and source fields intact.
+- Reading a note without changing it needs no attribution. Exempt administrative files such as the README, these guidelines, templates and the filename index. Leave older notes unchanged unless the contribution is known or you edit them.
+
 ## Filing and publishing
 
 - Follow the [note template](./templates/template.md) or [exercise template](./templates/exercise_template.md). Include `type`, the last update `date` in YYYY-MM-DD format and useful `tags`. For exercises, include known `book title`, `book author` and `book exercise` fields.
