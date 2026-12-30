@@ -3,7 +3,7 @@ type: theorem
 date: 2026-12-30
 tags: [information theory, entropy, typicality, source coding, compression, theorem, proof, shannon, probability]
 llm_assisted: true
-llm_contributors: ["Antigravity (Gemini 4 Neon)"]
+llm_contributors: ["Antigravity (Gemini 4 Neon)", "Codex (GPT-6)"]
 book title: Information Theory, Inference, and Learning Algorithms
 book author: David J. C. MacKay
 book theorem: "4.1"
@@ -23,191 +23,77 @@ $$
 
 > **[Proof sketch needs review](#errors)**
 
-By the LLN, for $n$ large enough,
+Write $n$ for $N$. Let $S_\delta$ be a smallest set of outcomes of $X^n$ with total probability at least $1-\delta$. Then $H_\delta(X^n) = \log_2 |S_\delta|$, where the dependence of $S_\delta$ on $n$ is implicit.
+
+By the law of large numbers (LLN), for $n$ large enough, $\mathbb{P}(T_n^\beta) > 1-\delta$. This implies $|S_\delta| \le |T_n^\beta|$.
+
+**Lower bound.** By definition,
 
 $$
-\mathbb{P}(x \in T_n^\beta) > 1 - \delta,
+x \in T_n^\beta \iff \left|\frac{1}{n}\log_2 \frac{1}{P(x)} - H\right| < \beta.
 $$
 
-implying
+It follows that $P(x) < 2^{-n(H-\beta)}$ for every typical $x$. Again by the LLN, $\mathbb{P}(T_n^\beta) > 1-\epsilon$ for large enough $n$. Thus
 
 $$
-|S_\delta| \le |T_n^\beta|.
+\begin{aligned}
+1-\delta-\epsilon
+&< \mathbb{P}(S_\delta \cap T_n^\beta) \\
+&< |S_\delta \cap T_n^\beta|\,2^{-n(H-\beta)}.
+\end{aligned}
 $$
 
-Furthermore, by
+Since $|S_\delta \cap T_n^\beta| < |S_\delta|$, it follows that
 
 $$
-x \in T_n^\beta \iff \left|\frac{1}{n}\log_2 \frac{1}{P(x)} - H\right| < \beta,
+\begin{aligned}
+1-\delta-\epsilon &< |S_\delta|\,2^{-n(H-\beta)}, \\
+H-\beta + \frac{\log_2(1-\delta-\epsilon)}{n}
+&< \frac{\log_2 |S_\delta|}{n}.
+\end{aligned}
 $$
 
-it follows that
-
-$$
-P(x) < \frac{1}{2^{n(H-\beta)}}.
-$$
-
-Again by the LLN,
-
-$$
-\mathbb{P}(x \in T_n^\beta) > 1 - \epsilon,
-$$
-
-so it follows that
-
-$$
-1 - \delta - \epsilon < \mathbb{P}(S_\delta \cap T_n^\beta) < |S_\delta \cap T_n^\beta| \frac{1}{2^{n(H-\beta)}}.
-$$
-
-And since
-
-$$
-|S_\delta \cap T_n^\beta| < |S_\delta|,
-$$
-
-it follows that
-
-$$
-1 - \delta - \epsilon < |S_\delta| \frac{1}{2^{n(H-\beta)}},
-$$
-
-and hence
-
-$$
-H - \beta + \frac{\log_2(1 - \delta - \epsilon)}{n} < \frac{\log_2 |S_\delta|}{n}.
-$$
-
-Thus,
+The sketch then claims
 
 $$
 \lim_{\beta \to 0} \lim_{n \to \infty} \frac{\log_2 |S_\delta|}{n} > H.
 $$
 
-Returning to the pre-limit lower bound above: again by the LLN, for $n$ large enough,
+**Size of the typical set.** Again by the LLN, $\mathbb{P}(T_n^\beta) \ge 1-\delta$ for large enough $n$. Using $P(x) \le 2^{-n(H-\beta)}$ for each typical $x$ gives
 
 $$
-\mathbb{P}(x \in T_n^\beta) \ge 1 - \delta,
+\begin{aligned}
+1-\delta &< |T_n^\beta|\,2^{-n(H-\beta)}, \\
+H-\beta + \frac{\log_2(1-\delta)}{n}
+&\le \frac{\log_2 |T_n^\beta|}{n}.
+\end{aligned}
 $$
 
-and by definition of $T_n^\beta$, for all $x \in T_n^\beta$,
+Similarly, the other half of the typicality condition gives the upper bound $\frac{1}{n}\log_2 |T_n^\beta| \le H+\beta$.
+
+**Putting the bounds together.** The final comparison in the sketch is
 
 $$
-P(x) \le \frac{1}{2^{n(H-\beta)}},
+H-\beta + \frac{\log_2(1-\delta-\epsilon)}{n}
+< \frac{\log_2 |S_\delta|}{n}
+< \frac{\log_2 |T_n^\beta|}{n}
+< H+\beta.
 $$
 
-so that
-
-$$
-1 - \delta < \frac{|T_n^\beta|}{2^{n(H-\beta)}},
-$$
-
-which implies
-
-$$
-H - \beta + \frac{\log_2(1 - \delta)}{n} \le \frac{\log_2 |T_n^\beta|}{n}.
-$$
-
-Similarly,
-
-$$
-\frac{\log_2 |T_n^\beta|}{n} \le H + \beta.
-$$
-
-Thus,
-
-$$
-H - \beta + \frac{\log_2(1 - \delta - \epsilon)}{n} < \frac{\log_2 |S_\delta|}{n} < \frac{\log_2 |T_n^\beta|}{n} < H + \beta,
-$$
-
-so that taking
-
-$$
-\lim_{\beta \to 0} \lim_{n \to \infty}
-$$
-
-and applying the squeeze theorem gives the result. $\square$
+The idea is to apply the squeeze theorem by letting $n \to \infty$ and then $\beta \to 0$.
 
 ## Comments
 
-- **On equation (4.21):** By looking at enough repetitions of the thing, we can get to know about the thing to arbitrarily good detail.
-  - *Open question:* Is entropy really "the thing" though?
+**On equation (4.21).** By looking at enough repetitions of the thing, we can get to know about the thing to arbitrarily good detail.
 
-- **Notation:** Here $n$ stands for $N$, and
+*Is entropy really "the thing" though?*
 
-  $$
-  H_\delta(X^n) = \log_2 |S_\delta|,
-  $$
+**Intersection bound.** By inclusion–exclusion, the two probabilities add up to the probability of the union plus that of the intersection. The union has probability at most one.
 
-  where $S_\delta$ is the smallest subset of outcomes of $X^n$ with total probability at least $1 - \delta$ (suppressing the dependence of $S_\delta$ on $n$).
-
-- **Intersection bound:** By inclusion–exclusion,
-
-  $$
-  \mathbb{P}(S_\delta \cap T_n^\beta) = \mathbb{P}(S_\delta) + \mathbb{P}(T_n^\beta) - \mathbb{P}(S_\delta \cup T_n^\beta) > (1 - \delta) + (1 - \epsilon) - 1 = 1 - \delta - \epsilon.
-  $$
-
-- **Typical-set upper bound:** For every $x \in T_n^\beta$, the other half of the typical-set definition gives
-
-  $$
-  P(x) > \frac{1}{2^{n(H+\beta)}},
-  $$
-
-  so without needing the LLN,
-
-  $$
-  1 \ge \mathbb{P}(x \in T_n^\beta) > |T_n^\beta| \frac{1}{2^{n(H+\beta)}} \implies \frac{\log_2 |T_n^\beta|}{n} < H + \beta.
-  $$
+**Typical-set upper bound.** Each typical string has probability greater than $2^{-n(H+\beta)}$. Their total probability is at most one, so there are fewer than $2^{n(H+\beta)}$ such strings. This part doesn't need the LLN.
 
 ## Errors
 
-- **Open error · Major** — In the lower-bound step of the proof sketch for $|S_\delta|$, the sketch applies the LLN to get
-
-  $$
-  \mathbb{P}(x \in T_n^\beta) > 1 - \epsilon
-  $$
-
-  without requiring $\epsilon < 1 - \delta$, and reuses the arbitrary $\epsilon > 0$ from Theorem 4.1. When $\epsilon \ge 1 - \delta$ (for example, $\delta = 0.6$ and $\epsilon = 0.5$, both allowed by the theorem), we have $1 - \delta - \epsilon \le 0$, so $S_\delta \cap T_n^\beta$ need not be nonempty—breaking the strict upper bound on $\mathbb{P}(S_\delta \cap T_n^\beta)$—and $\log_2(1 - \delta - \epsilon)$ is undefined.
-
-- **Open error · Major** — In the final step of the proof sketch, applying the squeeze theorem to
-
-  $$
-  H - \beta + \frac{\log_2(1 - \delta - \epsilon)}{n} < \frac{\log_2 |S_\delta|}{n} < \frac{\log_2 |T_n^\beta|}{n} < H + \beta
-  $$
-
-  by taking the iterated limit as $n \to \infty$ and then $\beta \to 0$ does not prove that the limit in $n$ exists. For any fixed $\beta > 0$, the outer bounds converge to two different values ($H - \beta$ and $H + \beta$) as $n \to \infty$, so the squeeze theorem does not apply to the inner limit. For instance, for fixed $\beta > 0$,
-
-  $$
-  a_n = H + \frac{\beta}{2}(-1)^n
-  $$
-
-  satisfies the bounds without converging. To finish rigorously, take $\liminf$ and $\limsup$ as $n \to \infty$ before letting $\beta \to 0$, or choose $\beta$ directly from the theorem's $\epsilon$.
-
-- **Open error · Major** — At the end of the lower-bound branch of the proof sketch, taking limits yields the false strict inequality
-
-  $$
-  \lim_{\beta \to 0} \lim_{n \to \infty} \frac{\log_2 |S_\delta|}{n} > H
-  $$
-
-  and assumes the limit in $n$ already exists before the upper bound is shown. Strict inequalities weaken to $\ge$ in the limit, and here the limit equals $H$: for a fair coin ($H = 1$ bit), $|S_\delta| = \lceil (1 - \delta) 2^n \rceil$, giving
-
-  $$
-  \lim_{n \to \infty} \frac{\log_2 |S_\delta|}{n} = 1 = H,
-  $$
-
-  which contradicts $> H$.
-
-- **Open error · Minor** — In the lower-bound branch of the proof sketch,
-
-  $$
-  |S_\delta \cap T_n^\beta| < |S_\delta|
-  $$
-
-  should use $\le$. Equality holds whenever $S_\delta \subseteq T_n^\beta$ (for example, any uniform ensemble, where $P(x) = 2^{-nH}$ for all $x$ so $T_n^\beta$ is the entire sample space). The next line remains valid once $S_\delta \cap T_n^\beta$ is nonempty because the preceding inequality is already strict.
-
-- **Open error · Minor** — In the final inequality chain of the proof sketch,
-
-  $$
-  \frac{\log_2 |S_\delta|}{n} < \frac{\log_2 |T_n^\beta|}{n}
-  $$
-
-  should use $\le$, matching the earlier bound $|S_\delta| \le |T_n^\beta|$. Equality can hold: for a deterministic source ($H = 0$), $|S_\delta| = |T_n^\beta| = 1$ for every $n$ and $\beta > 0$, giving $0 = 0$. Using $\le$ leaves the squeeze argument intact.
+- **Open error · Major** — The theorem’s $\epsilon$ can make $1-\delta-\epsilon$ nonpositive. Use a separate tolerance $0 < \eta < 1-\delta$ to guarantee overlap and keep the logarithm defined.
+- **Open error · Major** — Both limit steps assume convergence in $n$, and the strict lower bound weakens to $\ge H$ in the limit. Take the liminf and limsup before letting $\beta \to 0$.
+- **Open error · Minor** — Equality is possible in both cardinality comparisons. Use $\le$ when bounding the intersection by $|S_\delta|$ and when comparing $|S_\delta|$ with $|T_n^\beta|$.

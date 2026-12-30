@@ -11,6 +11,14 @@ Read the current version of this file on `main` before each batch. These prefere
 3. Preserve my phrasing, notation, attribution, uncertainty and voice. Light cleanup and LaTeX typesetting are welcome. If an ambiguous mark changes the meaning, ask about the specific page and expression. Continue with independent material.
 4. Look for an existing home in [the notes](./zettelkasten/) before creating a file. Prefer one coherent idea per zettel. Keep an argument and its supporting drawings together when splitting them would make the argument harder to follow. Link related notes with relative Markdown links where useful.
 
+## Mathematical typography
+
+Keep variables, short expressions and simple inequalities inline with `$...$` when they read naturally as part of a sentence. Give central results, long inequalities and derivations their own display. Put each `$$` delimiter on its own unindented line and leave a blank line before and after the block. Group related steps with `aligned` so the calculation reads from top to bottom.
+
+Never put display math inside a Markdown list item. This includes nested bullets in comments and error flags. Refer to the step by name if the formula is too long for a bullet. When the calculation adds something useful, give it a standalone paragraph and display outside the list.
+
+Read the passage back. Break up dense inline algebra and join short fragments that leave the reader scrolling between equations.
+
 ## Proofs and exercises
 
 **My handwritten solution sets the scope.** If I skip a part that the argument does not depend on, assume I left it out intentionally. Mention it briefly under `## Comments`, as in [Exercise 2.29](./zettelkasten/itila_m_ex_2_29.md#comments).
@@ -20,6 +28,12 @@ Read the current version of this file on `main` before each batch. These prefere
 Leave that part unsolved in both the note and chat unless I explicitly request it. Do not offer to finish it, flag it as an error or mark the proof incomplete on that account.
 
 Check the actual argument, including hypotheses, domains and quantifiers. Preserve my approach. If a missing step is necessary for the conclusion, flag the gap. Offer substantive repairs separately and wait for authorization before incorporating them. You may correct an unambiguous notation slip if you record the change.
+
+### Editorial proportionality
+
+Keep my reasoning at the center of the note. Match the level of detail to the purpose of the writing. A proof sketch can leave routine steps implicit. Flag missing reasoning when it affects the conclusion and judge severity by what a repair requires.
+
+Give each explanation only as much space as it needs. Save extended discussion for chat unless it helps me understand a specific sticking point when I revisit the note.
 
 ### Comments
 
@@ -33,7 +47,7 @@ Record every confirmed error in the intended material, including corrected slips
 
 Distinguish a claim I make from a conjecture the exercise asks me to test. If the printed problem itself appears faulty, raise that separately in chat.
 
-Use one bullet per issue, most serious open issue first. Keep the labels exactly as shown so the [README searches](./README.md#finding-proof-errors) work.
+Use one bullet per distinct issue or group of related issues, most serious open issue first. Keep the labels exactly as shown so the [README searches](./README.md#finding-proof-errors) work.
 
 | Severity | Open | Fixed | When to use it |
 | --- | --- | --- | --- |
@@ -41,7 +55,7 @@ Use one bullet per issue, most serious open issue first. Keep the labels exactly
 | Major | `Open error · Major` | `Fixed error · Major` | A step needs repair or justification within the current approach. |
 | Minor | `Open error · Minor` | `Fixed error · Minor` | A wording or notation slip leaves the reasoning intact. |
 
-Identify the proof and step, explain the consequence and give a useful check or counterexample.
+Aim for one or two short sentences per flag. Name the step, explain the problem and give the smallest useful correction or counterexample. Combine related findings of the same severity and status when one explanation covers them, keeping each affected step identifiable. Avoid copying equations or arguments already in the proof.
 
 ```markdown
 ## Errors
